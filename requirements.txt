@@ -1,0 +1,13 @@
+aiohttp>=3.10.11
+watchdog
+websockets
+prompt_toolkit
+rich
+loguru
+mutagen
+pycryptodome
+IPython
+pymediainfo>=6.1.0
+aiomysql>=0.1.1
+PyMySQL>=1.0.2
+PyYAML>=6.0

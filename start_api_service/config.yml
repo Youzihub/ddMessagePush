@@ -1,0 +1,31 @@
+# API服务器配置
+api_server:
+  # 是否启用API服务器
+  enabled: true
+  
+  # 监听地址
+  host: "127.0.0.1"
+  
+  # 监听端口
+  port: 8080
+  
+  # API认证Token
+  # 留空或删除此项则不验证Token
+  token: "JafRyd5GCL5!M%xC"
+  
+  # 目标钉钉群webhook（必填）W
+  # 请替换为您的实际webhook地址
+  target_group_webhook: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+
+# 日志配置
+logging:
+  # 日志级别: DEBUG, INFO, WARNING, ERROR
+  level: "INFO"
+  
+  # 日志保留天数
+  retention_days: 7
+  
+  # 单个日志文件最大大小
+  max_size: "10MB"
+
+  

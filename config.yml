@@ -1,0 +1,110 @@
+# Dingraia Bot Configuration
+# 钉钉机器人配置文件
+
+# 机器人基本配置
+bot:
+  appKey: "xxxxxxx"
+  appSecret: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  robotCode: ""  # 可选，默认使用 appKey
+  # 群组 Webhook 配置（可选）
+  groupWebhookAccessToken: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  groupWebhookSecureKey: ""
+
+# Stream 连接配置（推荐）
+stream:
+  - appKey: "xxxxxxx"
+    appSecret: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  # 可配置多个 Stream 连接
+  # - appKey: "another_app_key"
+  #   appSecret: "another_app_secret"
+
+# HTTP 回调配置（可选）
+callback:
+  aesKey: "AesKey"
+  token: "Token"
+  appKey: "CropId"
+
+# 自定义 Stream 连接（可选）
+customStream:
+  streamUrl: ""  # WebSocket 连接地址
+  signHandler: ""  # 签名验证方法或 URL
+  extraHeaders: {}  # 额外的 HTTP 头部
+
+# 应用配置
+app:
+  # 是否自动配置 Bot
+  autoBotConfig: true
+  # 是否使用数据库
+  useDatabase: false
+  # 是否在 API 错误时抛出异常
+  raiseForApiError: true
+  # 等待广播消息完成超时时间（秒）
+  waitRadioMessageFinishedTimeout: 10
+  # 语言设置
+  language: "zh_CN"  # zh_CN 或 en_US
+
+# 数据缓存时间配置
+cache:
+  # 默认缓存时间（秒）
+  dataCacheTime: 3600
+  # 用户信息缓存时间
+  userInfoCacheTime: 3600
+  # 群组信息缓存时间
+  groupInfoCacheTime: 3600
+  # 用户 UnionId 转换缓存时间
+  userUnionIdConventCacheTime: 410281690
+
+# 失败消息配置
+failedMessage:
+  # NSFW 消息警告
+  onNSFWMessage: "检测到不当内容，已被屏蔽"
+
+# AI API 配置（可选）
+ai:
+  # DeepSeek 配置
+  deepseek:
+    apiKey: "your_deepseek_api_key"
+    baseUrl: "https://api.deepseek.com"
+    model: "deepseek-chat"
+  
+  # Ollama 配置
+  ollama:
+    baseUrl: "http://localhost:11434"
+    model: "llama2"
+  
+  # SiliconFlow 配置
+  siliconflow:
+    apiKey: "your_siliconflow_api_key"
+    baseUrl: "https://api.siliconflow.cn"
+    model: "Qwen/Qwen2-7B-Instruct"
+
+# 调试配置
+debug:
+  # 是否启用调试模式
+  enabled: false
+  # 是否启用文件监控
+  fileWatch: false
+  # 日志级别
+  logLevel: "INFO"  # DEBUG, INFO, WARNING, ERROR
+
+# 服务器配置
+server:
+  host: "0.0.0.0"
+  port: 8080
+  # SSL 配置（可选）
+  ssl:
+    enabled: false
+    certFile: ""
+    keyFile: ""
+
+# 模块配置
+modules:
+  # 要加载的模块列表
+  enabled:
+    - "example_module.arbitrage_monitor"
+
+  # 行情监控配置
+  arbitrageMonitor:
+    checkInterval: 300  # 检查间隔（秒）77
+    symbols:
+      - "ETHUSDT"
